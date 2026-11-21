@@ -22,7 +22,7 @@
     </div>
   </header>
 
-  <% const messages = flash() %>
+  <% const messages = locals.flash ? locals.flash() : {} %>
   <% const messageTypes = Object.keys(messages).filter((type) => messages[type].length > 0) %>
   <% if (messageTypes.length > 0) { %>
     <div class="container flash-messages">
