@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<main class="page-content">
+  <section class="page-intro">
+    <h1><%= projectDetails.title %></h1>
+    <p>
+      <a href="/project/<%= projectId %>" class="back-link">&larr; Back to the project</a>
+    </p>
+  </section>
+
+  <section class="form-section container">
+    <form action="/assign-categories/<%= projectId %>" method="POST" class="form-card">
+      <fieldset class="checkbox-group">
+        <legend>Assign Categories</legend>
+
+        <% categories.forEach((category) => { %>
+          <div class="checkbox-item">
+            <input
+              type="checkbox"
+              id="category-<%= category.category_id %>"
+              name="categoryIds"
+              value="<%= category.category_id %>"
+              <%= assignedCategories.some((assigned) => assigned.category_id === category.category_id) ? "checked" : "" %>
+            >
+            <label for="category-<%= category.category_id %>"><%= category.name %></label>
+          </div>
+        <% }) %>
+      </fieldset>
+
+      <button type="submit" class="button">Update Categories</button>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

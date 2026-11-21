@@ -1,0 +1,25 @@
+<%- include("partials/header") %>
+
+<main class="page-content">
+  <section class="page-intro">
+    <h1><%= title %></h1>
+    <p>
+      <a href="/category/<%= categoryDetails.category_id %>" class="back-link">
+        &larr; Back to <%= categoryDetails.name %>
+      </a>
+    </p>
+  </section>
+
+  <section class="form-section container">
+    <form action="/edit-category/<%= categoryDetails.category_id %>" method="POST" class="form-card">
+      <div class="form-group">
+        <label for="name">Category Name</label>
+        <input type="text" id="name" name="name" required maxlength="100" value="<%= categoryDetails.name %>">
+      </div>
+
+      <button type="submit" class="button">Update Category</button>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

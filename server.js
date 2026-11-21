@@ -1,11 +1,33 @@
 import "dotenv/config"
 import express from "express"
+import session from "express-session"
+import flash from "./src/middleware/flash.js"
 import { testConnection } from "./src/models/db.js"
 import router from "./src/routes.js"
 
 const app = express()
 const port = process.env.PORT || 3000
 const nodeEnv = process.env.NODE_ENV || "production"
+const sessionSecret = process.env.SESSION_SECRET
+
+// Sessions keep data, like flash messages, between requests
+app.use(
+  session({
+    secret: sessionSecret,
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+      maxAge: 60 * 60 * 1000 // Session expires after 1 hour of inactivity
+    }
+  })
+)
+
+// Flash messages are stored in the session
+app.use(flash)
+
+// Read form data and JSON from the request body
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
 
 // Serve static files
 app.use(express.static("public"))
@@ -49,7 +71,7 @@ app.use((err, req, res, next) => {
   const context = {
     title: status === 404 ? "Page Not Found" : "Server Error",
     error: err.message,
-    stack: err.stack
+    stack: nodeEnv === "development" ? err.stack : null
   }
 
   res.status(status).render(`errors/${template}`, context)

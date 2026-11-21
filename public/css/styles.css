@@ -420,3 +420,167 @@ a:focus-visible {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* =========================
+   BUTTONS AND PAGE ACTIONS
+========================= */
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.page-intro .page-actions {
+  margin-bottom: 0;
+}
+
+.button {
+  display: inline-block;
+  background-color: #173f35;
+  color: #ffffff;
+  border: 2px solid #173f35;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #28745d;
+  border-color: #28745d;
+}
+
+.button-secondary {
+  background-color: #ffffff;
+  color: #173f35;
+}
+
+.button-secondary:hover {
+  background-color: #e2eee8;
+  color: #173f35;
+}
+
+.button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #28745d;
+  outline-offset: 2px;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-section {
+  padding-top: 40px;
+  max-width: 700px;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.form-group label,
+.checkbox-group legend {
+  color: #173f35;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #6b7f76;
+  border-radius: 8px;
+  font: inherit;
+  color: #263238;
+  background-color: #ffffff;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.checkbox-group {
+  border: none;
+  margin-bottom: 20px;
+}
+
+.checkbox-group legend {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.checkbox-item input {
+  width: 20px;
+  height: 20px;
+  accent-color: #173f35;
+}
+
+/* =========================
+   FLASH MESSAGES
+========================= */
+
+.flash-messages {
+  margin-top: 20px;
+}
+
+.alert {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border: 1px solid;
+  border-left-width: 6px;
+  border-radius: 8px;
+}
+
+.alert p + p {
+  margin-top: 4px;
+}
+
+.alert.success {
+  color: #14532d;
+  background-color: #dcfce7;
+  border-color: #15803d;
+}
+
+.alert.error {
+  color: #7f1d1d;
+  background-color: #fee2e2;
+  border-color: #b91c1c;
+}
+
+.alert.warning {
+  color: #713f12;
+  background-color: #fef9c3;
+  border-color: #a16207;
+}
+
+.alert.info {
+  color: #1e3a8a;
+  background-color: #dbeafe;
+  border-color: #1d4ed8;
+}
