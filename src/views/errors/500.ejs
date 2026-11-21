@@ -10,7 +10,7 @@
     <article class="detail-card">
       <p><a href="/">Go back to the home page</a></p>
 
-      <% if (NODE_ENV === "development") { %>
+      <% if (stack) { %>
         <h2 class="section-title">Error details (development only)</h2>
         <p><strong><%= error %></strong></p>
         <pre class="error-stack"><%= stack %></pre>
