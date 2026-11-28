@@ -7,6 +7,11 @@
       Discover organizations, explore service projects,
       and find ways to make a difference in your community.
     </p>
+    <% if (isLoggedIn) { %>
+      <p class="page-actions">
+        <a href="/dashboard" class="button">My Dashboard</a>
+      </p>
+    <% } %>
   </section>
 </main>
 

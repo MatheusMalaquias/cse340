@@ -9,7 +9,9 @@
   </section>
 
   <section class="categories-section container">
-    <p class="page-actions"><a href="/new-category" class="button">Add a new category</a></p>
+    <% if (user && user.role_name === "admin") { %>
+      <p class="page-actions"><a href="/new-category" class="button">Add a new category</a></p>
+    <% } %>
 
     <div class="category-grid">
       <% categories.forEach((category) => { %>

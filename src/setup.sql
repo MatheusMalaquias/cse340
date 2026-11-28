@@ -3,6 +3,8 @@
 -- WARNING: the DROP statements delete the tables and all of their data.
 
 -- Drop child tables first, because they depend on the parent tables.
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS project_category;
 DROP TABLE IF EXISTS project;
 DROP TABLE IF EXISTS category;
@@ -120,3 +122,38 @@ VALUES
     (18, 2), (18, 3),
     (19, 3),
     (20, 4);
+
+-- =========================
+-- ROLES AND USERS
+-- Each user has one role (one-to-many from roles to users).
+-- =========================
+
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+INSERT INTO roles (role_name, role_description)
+VALUES
+    ('user', 'Standard user with basic access'),
+    ('admin', 'Administrator with full system access');
+
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles (role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Admin testing account for the grader: admin@example.com / cse340!
+-- The password is stored as a bcrypt hash (10 salt rounds), never as plain text.
+INSERT INTO users (name, email, password_hash, role_id)
+VALUES (
+    'admin',
+    'admin@example.com',
+    '$2b$10$PHdT1cITHemyeS7cxX6vm.WdtsMDub0gSPDImwfjnoMKKKKVCv8Ou',
+    (SELECT role_id FROM roles WHERE role_name = 'admin')
+);

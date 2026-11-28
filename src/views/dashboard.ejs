@@ -1,0 +1,29 @@
+<%- include("partials/header") %>
+
+<main class="page-content">
+  <section class="page-intro">
+    <h1><%= title %></h1>
+    <p>Welcome back, <%= name %>!</p>
+  </section>
+
+  <section class="detail-section container">
+    <article class="detail-card">
+      <h2 class="section-title">Your Account</h2>
+      <p><strong>Name:</strong> <%= name %></p>
+      <p><strong>Username:</strong> <%= email %></p>
+      <p><strong>Role:</strong> <%= roleName %></p>
+    </article>
+
+    <% if (user && user.role_name === "admin") { %>
+      <article class="detail-card">
+        <h2 class="section-title">Admin Tools</h2>
+        <p>View every registered user and their role.</p>
+        <p class="page-actions page-actions-left">
+          <a href="/users" class="button">View All Users</a>
+        </p>
+      </article>
+    <% } %>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

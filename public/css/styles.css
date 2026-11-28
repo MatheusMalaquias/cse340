@@ -584,3 +584,110 @@ select:focus-visible {
   background-color: #dbeafe;
   border-color: #1d4ed8;
 }
+
+/* =========================
+   ACCOUNT PAGES
+========================= */
+
+.form-note {
+  margin-top: 16px;
+  color: #455a50;
+}
+
+.form-note a {
+  color: #176b50;
+  font-weight: bold;
+}
+
+.page-actions-left {
+  justify-content: flex-start;
+  margin: 8px 0 0;
+}
+
+.hero .page-actions {
+  margin-top: 28px;
+}
+
+/* =========================
+   USERS TABLE
+========================= */
+
+.table-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table caption {
+  text-align: left;
+  color: #455a50;
+  padding: 16px 20px 0;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e2eee8;
+  overflow-wrap: anywhere;
+}
+
+.data-table th {
+  color: #173f35;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.role-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  background-color: #e2eee8;
+  color: #173f35;
+}
+
+.role-badge.admin {
+  background-color: #173f35;
+  color: #ffffff;
+}
+
+/* On small screens, each row becomes a stacked card */
+@media (max-width: 600px) {
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .data-table tr {
+    display: block;
+    border-bottom: 1px solid #e2eee8;
+    padding: 8px 0;
+  }
+
+  .data-table td {
+    display: flex;
+    gap: 12px;
+    border-bottom: none;
+    padding: 6px 20px;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    min-width: 64px;
+    color: #173f35;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+
+<main class="page-content">
+  <section class="page-intro">
+    <h1><%= title %></h1>
+    <p><a href="/dashboard" class="back-link">&larr; Back to dashboard</a></p>
+  </section>
+
+  <section class="detail-section container">
+    <% if (users.length === 0) { %>
+      <p class="empty-message">There are no registered users yet.</p>
+    <% } else { %>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption>All registered users (<%= users.length %>)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email (Username)</th>
+              <th scope="col">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach((registeredUser) => { %>
+              <tr>
+                <td data-label="Name"><%= registeredUser.name %></td>
+                <td data-label="Email"><%= registeredUser.email %></td>
+                <td data-label="Role">
+                  <span class="role-badge <%= registeredUser.role_name %>"><%= registeredUser.role_name %></span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

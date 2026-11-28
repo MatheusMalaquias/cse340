@@ -1,0 +1,27 @@
+<%- include("partials/header") %>
+
+<main class="page-content">
+  <section class="page-intro">
+    <h1><%= title %></h1>
+    <p>Log in to manage organizations, projects, and categories.</p>
+  </section>
+
+  <section class="form-section container">
+    <form action="/login" method="POST" class="form-card">
+      <div class="form-group">
+        <label for="email">Email (Username)</label>
+        <input type="email" id="email" name="email" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="button">Login</button>
+      <p class="form-note">Don't have an account? <a href="/register">Register</a></p>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

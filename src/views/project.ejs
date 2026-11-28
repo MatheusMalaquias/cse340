@@ -4,10 +4,12 @@
   <section class="page-intro">
     <h1><%= title %></h1>
     <p><a href="/projects" class="back-link">&larr; Upcoming projects</a></p>
-    <p class="page-actions">
-      <a href="/edit-project/<%= projectDetails.project_id %>" class="button">Edit Project</a>
-      <a href="/assign-categories/<%= projectDetails.project_id %>" class="button button-secondary">Edit Categories</a>
-    </p>
+    <% if (user && user.role_name === "admin") { %>
+      <p class="page-actions">
+        <a href="/edit-project/<%= projectDetails.project_id %>" class="button">Edit Project</a>
+        <a href="/assign-categories/<%= projectDetails.project_id %>" class="button button-secondary">Edit Categories</a>
+      </p>
+    <% } %>
   </section>
 
   <section class="detail-section container">
