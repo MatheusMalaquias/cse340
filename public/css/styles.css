@@ -691,3 +691,55 @@ select:focus-visible {
     font-weight: bold;
   }
 }
+
+/* =========================
+   VOLUNTEERING
+========================= */
+
+.volunteer-status {
+  color: #14532d;
+  font-weight: bold;
+}
+
+.volunteer-card form {
+  margin-top: 4px;
+}
+
+.volunteer-list {
+  list-style: none;
+}
+
+.volunteer-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2eee8;
+}
+
+.volunteer-list li:last-child {
+  border-bottom: none;
+}
+
+.volunteer-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.button-small {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

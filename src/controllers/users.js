@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt"
 import { body, validationResult } from "express-validator"
 import { createUser, authenticateUser, getAllUsers } from "../models/users.js"
+import { getVolunteerProjectsByUserId } from "../models/volunteers.js"
 
 // PostgreSQL error code for a UNIQUE constraint violation
 const uniqueViolation = "23505"
@@ -135,13 +136,15 @@ const requireRole = (role) => {
 
 const showDashboard = async (req, res) => {
   const user = req.session.user
+  const volunteerProjects = await getVolunteerProjectsByUserId(user.user_id)
   const title = "Dashboard"
 
   res.render("dashboard", {
     title,
     name: user.name,
     email: user.email,
-    roleName: user.role_name
+    roleName: user.role_name,
+    volunteerProjects
   })
 }
 

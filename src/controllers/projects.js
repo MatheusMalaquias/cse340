@@ -7,6 +7,7 @@ import {
 } from "../models/projects.js"
 import { getAllOrganizations } from "../models/organizations.js"
 import { getCategoriesByProjectId } from "../models/categories.js"
+import { isUserVolunteering } from "../models/volunteers.js"
 import { createNotFoundError, isValidId } from "./errors.js"
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5
@@ -74,7 +75,11 @@ const showProjectDetailsPage = async (req, res, next) => {
   const categories = await getCategoriesByProjectId(projectId)
   const title = projectDetails.title
 
-  res.render("project", { title, projectDetails, categories })
+  // Only logged-in users have a volunteer status to check
+  const user = req.session.user
+  const isVolunteering = user ? await isUserVolunteering(user.user_id, projectId) : false
+
+  res.render("project", { title, projectDetails, categories, isVolunteering })
 }
 
 const showNewProjectForm = async (req, res) => {

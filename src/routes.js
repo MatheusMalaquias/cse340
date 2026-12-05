@@ -41,6 +41,7 @@ import {
   showDashboard,
   showUsersPage
 } from "./controllers/users.js"
+import { processVolunteerSignup, processVolunteerRemoval } from "./controllers/volunteers.js"
 import { testErrorPage } from "./controllers/errors.js"
 
 const router = express.Router()
@@ -81,6 +82,10 @@ router.post("/login", processLoginForm)
 router.get("/logout", processLogout)
 router.get("/dashboard", requireLogin, showDashboard)
 router.get("/users", requireRole("admin"), showUsersPage)
+
+// Volunteering (any logged-in user)
+router.post("/volunteer/:projectId", requireLogin, processVolunteerSignup)
+router.post("/remove-volunteer/:projectId", requireLogin, processVolunteerRemoval)
 
 // Error route for testing the 500 page
 router.get("/test-error", testErrorPage)

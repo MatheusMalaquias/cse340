@@ -39,6 +39,24 @@
         </ul>
       <% } %>
     </article>
+
+    <% if (isLoggedIn) { %>
+      <article class="detail-card volunteer-card">
+        <h2 class="section-title">Volunteer</h2>
+
+        <% if (isVolunteering) { %>
+          <p class="volunteer-status">&#10003; You are volunteering for this project.</p>
+          <form action="/remove-volunteer/<%= projectDetails.project_id %>" method="POST">
+            <button type="submit" class="button button-secondary">Remove me as a volunteer</button>
+          </form>
+        <% } else { %>
+          <p>Want to help? Sign up and this project will appear on your dashboard.</p>
+          <form action="/volunteer/<%= projectDetails.project_id %>" method="POST">
+            <button type="submit" class="button">Volunteer for this project</button>
+          </form>
+        <% } %>
+      </article>
+    <% } %>
   </section>
 </main>
 

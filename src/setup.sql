@@ -3,6 +3,7 @@
 -- WARNING: the DROP statements delete the tables and all of their data.
 
 -- Drop child tables first, because they depend on the parent tables.
+DROP TABLE IF EXISTS project_volunteer;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS project_category;
@@ -156,4 +157,18 @@ VALUES (
     'admin@example.com',
     '$2b$10$PHdT1cITHemyeS7cxX6vm.WdtsMDub0gSPDImwfjnoMKKKKVCv8Ou',
     (SELECT role_id FROM roles WHERE role_name = 'admin')
+);
+
+-- =========================
+-- PROJECT VOLUNTEERS
+-- A user can volunteer for many projects, and a project can have many
+-- volunteers (many-to-many), so this junction table connects them.
+-- The composite primary key stops a user from signing up twice.
+-- =========================
+
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES users (user_id),
+    project_id INTEGER NOT NULL REFERENCES project (project_id),
+    signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
 );

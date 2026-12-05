@@ -14,6 +14,36 @@
       <p><strong>Role:</strong> <%= roleName %></p>
     </article>
 
+    <article class="detail-card">
+      <h2 class="section-title">My Volunteer Projects</h2>
+
+      <% if (volunteerProjects.length === 0) { %>
+        <p class="empty-message">You haven't volunteered for any projects yet.</p>
+        <p><a href="/projects">Browse upcoming service projects</a></p>
+      <% } else { %>
+        <ul class="volunteer-list">
+          <% volunteerProjects.forEach((project) => { %>
+            <li>
+              <div>
+                <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+                <span class="list-meta">
+                  <%= project.organization_name %> &middot;
+                  <%= project.project_date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) %> &middot;
+                  <%= project.location %>
+                </span>
+              </div>
+              <form action="/remove-volunteer/<%= project.project_id %>" method="POST">
+                <input type="hidden" name="from" value="dashboard">
+                <button type="submit" class="button button-secondary button-small">
+                  Remove<span class="visually-hidden"> me from <%= project.title %></span>
+                </button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </article>
+
     <% if (user && user.role_name === "admin") { %>
       <article class="detail-card">
         <h2 class="section-title">Admin Tools</h2>
